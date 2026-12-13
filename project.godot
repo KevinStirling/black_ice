@@ -13,3 +13,7 @@ config_version=5
 config/name="black_ice"
 config/features=PackedStringArray("4.8")
 config/icon="res://icon.svg"
+
+[layer_names]
+
+2d_physics/layer_2="ActionInterface"

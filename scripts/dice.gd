@@ -16,9 +16,9 @@ enum Face {
 var _face_registry: Dictionary[Face, DieFace] = { }
 
 
-static func format_faces(faces: Array[int]) -> String:
+static func format_faces(a_faces: Array[int]) -> String:
 	var parts: PackedStringArray = []
-	for face in faces:
+	for face in a_faces:
 		if face < 0 or face >= Face.size():
 			parts.append("INVALID")
 		else:

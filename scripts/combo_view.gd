@@ -1,8 +1,6 @@
 class_name ComboView
 extends Node2D
 
-signal slot_selected(index: int)
-
 @export var game_manager: GameManager
 @export var slot_scene: PackedScene
 

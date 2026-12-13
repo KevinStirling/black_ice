@@ -18,6 +18,8 @@ texture = SubResource("PlaceholderTexture2D_bk7jt")
 
 [node name="ActionArea" type="Area2D" parent="." unique_id=934538080]
 unique_name_in_owner = true
+collision_layer = 2
+monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ActionArea" unique_id=1257107030]
 shape = SubResource("RectangleShape2D_ocnln")
