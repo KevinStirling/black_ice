@@ -3,11 +3,14 @@ extends Resource
 
 var acting_player: Player
 var opponent_player: Player
-var roll: Array[int]
+var slot: int
+var action: DieFace
 var _manager: GameManager
 
 
-func _init(manager: GameManager, acting: Player, opponent: Player) -> void:
+func _init(manager: GameManager, acting: Player, opponent: Player, turn_action: DieFace, action_slot: int) -> void:
 	_manager = manager
 	acting_player = acting
-	opponent = opponent
+	opponent_player = opponent
+	action = turn_action
+	slot = action_slot

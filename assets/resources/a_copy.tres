@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DieFace" format=3 uid="uid://dqxs7ibeesx1m"]
+
+[ext_resource type="Script" uid="uid://y6e317a31chb" path="res://scripts/die_face.gd" id="1_rep2r"]
+
+[resource]
+script = ExtResource("1_rep2r")
+face = 4
+display_name = "Copy"
+needs_target = true
+metadata/_custom_type_script = "uid://y6e317a31chb"

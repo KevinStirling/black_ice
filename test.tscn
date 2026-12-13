@@ -1,16 +1,25 @@
 [gd_scene format=3 uid="uid://hjiu7qlsuj27"]
 
+[ext_resource type="Script" uid="uid://c04qjanmy1d72" path="res://scripts/game_container.gd" id="1_00tp4"]
 [ext_resource type="Script" uid="uid://fmu3swrrwv5k" path="res://scripts/game_manager.gd" id="1_37kl0"]
 [ext_resource type="Script" uid="uid://1xrcmhm3iqqp" path="res://scripts/player.gd" id="2_8uh7m"]
 [ext_resource type="Script" uid="uid://b0k1bwww7cga2" path="res://scripts/dice.gd" id="3_6uqi0"]
 [ext_resource type="PackedScene" uid="uid://b8ygm6wuweksx" path="res://scenes/PlayerView.tscn" id="4_ykrsh"]
 [ext_resource type="Script" uid="uid://wvrd5u5pioem" path="res://scripts/debug_view.gd" id="5_dbgvw"]
+[ext_resource type="Script" uid="uid://y6e317a31chb" path="res://scripts/die_face.gd" id="5_uty7l"]
+[ext_resource type="Resource" uid="uid://dqxs7ibeesx1m" path="res://assets/resources/a_copy.tres" id="6_45l4g"]
 [ext_resource type="PackedScene" uid="uid://d2fbwo2mm11i3" path="res://scenes/ComboView.tscn" id="6_g14j6"]
+[ext_resource type="Resource" uid="uid://ctygyhmlscjrt" path="res://assets/resources/a_peek.tres" id="7_4uo0j"]
 [ext_resource type="PackedScene" uid="uid://cjyy462sdev5q" path="res://scenes/ComboSlot.tscn" id="7_vbegm"]
 [ext_resource type="PackedScene" uid="uid://bjsfkce6xc4jy" path="res://scenes/DiceView.tscn" id="8_ehkex"]
+[ext_resource type="Resource" uid="uid://dsblnpy5r517y" path="res://assets/resources/a_reset.tres" id="8_vxl6d"]
+[ext_resource type="Resource" uid="uid://bn2g7h762e7xq" path="res://assets/resources/a_set.tres" id="9_eski5"]
 [ext_resource type="PackedScene" uid="uid://bv85nw3h1idkj" path="res://scenes/Die.tscn" id="9_xersf"]
+[ext_resource type="Resource" uid="uid://5yvrl1es0naq" path="res://assets/resources/a_swap.tres" id="10_pdf00"]
+[ext_resource type="Resource" uid="uid://cgl2e6j61o88a" path="res://assets/resources/a_wild.tres" id="11_a6gra"]
 
 [node name="Node2D" type="Node2D" unique_id=823096755]
+script = ExtResource("1_00tp4")
 
 [node name="GameManager" type="Node" parent="." unique_id=97041676 node_paths=PackedStringArray("players", "dice")]
 unique_name_in_owner = true
@@ -105,6 +114,13 @@ offset_bottom = 23.0
 [node name="Dice" type="Node" parent="GameManager" unique_id=2143775409]
 unique_name_in_owner = true
 script = ExtResource("3_6uqi0")
+faces = Array[ExtResource("5_uty7l")]([ExtResource("6_45l4g"), ExtResource("7_4uo0j"), ExtResource("8_vxl6d"), ExtResource("9_eski5"), ExtResource("10_pdf00"), ExtResource("11_a6gra")])
+
+[node name="DiceView" parent="GameManager/Dice" unique_id=1776033335 node_paths=PackedStringArray("game_manager") instance=ExtResource("8_ehkex")]
+unique_name_in_owner = true
+position = Vector2(234, 303)
+game_manager = NodePath("../..")
+die_scene = ExtResource("9_xersf")
 
 [node name="Player1" type="Node" parent="GameManager" unique_id=1113075092]
 script = ExtResource("2_8uh7m")
@@ -128,8 +144,3 @@ player = NodePath("..")
 position = Vector2(323, 204)
 game_manager = NodePath("..")
 slot_scene = ExtResource("7_vbegm")
-
-[node name="DiceView" parent="GameManager" unique_id=1776033335 node_paths=PackedStringArray("game_manager") instance=ExtResource("8_ehkex")]
-position = Vector2(234, 303)
-game_manager = NodePath("..")
-die_scene = ExtResource("9_xersf")

@@ -16,6 +16,7 @@ func _on_combo_changed(combo: Array[int]) -> void:
 	for c in get_children():
 		c.queue_free()
 	for i in combo.size():
-		var slot = slot_scene.instantiate()
+		var slot: ComboSlot = slot_scene.instantiate()
+		slot.combo_index = i
 		add_child(slot)
-		slot.position.x = i * 64
+		slot.position.x = i * 96

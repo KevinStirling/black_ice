@@ -5,6 +5,9 @@
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_00tp4"]
 size = Vector2(64, 64)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bk7jt"]
+size = Vector2(32, 32)
+
 [node name="Die" type="Node2D" unique_id=828395479]
 script = ExtResource("1_yax6l")
 
@@ -24,3 +27,16 @@ offset_right = 20.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Handle" type="Button" parent="." unique_id=1350438148]
+unique_name_in_owner = true
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+
+[node name="ActionArea" type="Area2D" parent="." unique_id=1419783521]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ActionArea" unique_id=1422482199]
+shape = SubResource("RectangleShape2D_bk7jt")

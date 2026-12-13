@@ -1,10 +1,23 @@
 [gd_scene format=3 uid="uid://cjyy462sdev5q"]
 
+[ext_resource type="Script" uid="uid://b8rhi303n7q8h" path="res://scripts/combo_slot.gd" id="1_g8b38"]
+
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_bk7jt"]
-size = Vector2(48, 48)
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ocnln"]
+size = Vector2(64, 64)
 
 [node name="ComboSlot" type="Node2D" unique_id=323704551]
+script = ExtResource("1_g8b38")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2069697450]
+unique_name_in_owner = true
 self_modulate = Color(0, 0, 0, 1)
 texture = SubResource("PlaceholderTexture2D_bk7jt")
+
+[node name="ActionArea" type="Area2D" parent="." unique_id=934538080]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ActionArea" unique_id=1257107030]
+shape = SubResource("RectangleShape2D_ocnln")

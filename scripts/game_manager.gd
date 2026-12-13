@@ -65,7 +65,6 @@ static func format_combo(c: Array[int]) -> String:
 
 func _ready() -> void:
 	phase = Phase.PREGAME
-	start_game()
 
 
 func start_game() -> void:
@@ -92,6 +91,20 @@ func set_combo() -> void:
 
 func roll() -> void:
 	current_roll = dice.roll()
+
+
+func perform_action(die_index: int, slot_index: int) -> void:
+	if phase != Phase.ACTION:
+		return
+	var face: DieFace = dice.get_face(current_roll[die_index])
+	var ctx := TurnContext.new(
+		self,
+		players[current_turn],
+		players[(current_turn + 1) % players.size()],
+		face,
+		slot_index,
+	)
+	face.apply(ctx)
 
 
 func _run_turn() -> void:
