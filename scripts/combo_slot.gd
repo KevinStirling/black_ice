@@ -7,7 +7,7 @@ enum SlotType {
 	COMBO,
 }
 
-@export var slot_type: SlotType
+var slot_type: SlotType = SlotType.COMBO
 
 var combo_index: int
 

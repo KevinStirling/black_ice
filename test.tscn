@@ -10,13 +10,13 @@
 [ext_resource type="Resource" uid="uid://dqxs7ibeesx1m" path="res://assets/resources/a_copy.tres" id="6_45l4g"]
 [ext_resource type="PackedScene" uid="uid://d2fbwo2mm11i3" path="res://scenes/ComboView.tscn" id="6_g14j6"]
 [ext_resource type="Resource" uid="uid://ctygyhmlscjrt" path="res://assets/resources/a_peek.tres" id="7_4uo0j"]
-[ext_resource type="PackedScene" uid="uid://cjyy462sdev5q" path="res://scenes/ComboSlot.tscn" id="7_vbegm"]
 [ext_resource type="PackedScene" uid="uid://bjsfkce6xc4jy" path="res://scenes/DiceView.tscn" id="8_ehkex"]
 [ext_resource type="Resource" uid="uid://dsblnpy5r517y" path="res://assets/resources/a_reset.tres" id="8_vxl6d"]
 [ext_resource type="Resource" uid="uid://bn2g7h762e7xq" path="res://assets/resources/a_set.tres" id="9_eski5"]
 [ext_resource type="PackedScene" uid="uid://bv85nw3h1idkj" path="res://scenes/Die.tscn" id="9_xersf"]
 [ext_resource type="Resource" uid="uid://5yvrl1es0naq" path="res://assets/resources/a_swap.tres" id="10_pdf00"]
 [ext_resource type="Resource" uid="uid://cgl2e6j61o88a" path="res://assets/resources/a_wild.tres" id="11_a6gra"]
+[ext_resource type="PackedScene" uid="uid://daf6briqvaqj8" path="res://scenes/PlayerComboView.tscn" id="16_uty7l"]
 
 [node name="Node2D" type="Node2D" unique_id=823096755]
 script = ExtResource("1_00tp4")
@@ -130,6 +130,11 @@ offset_top = 142.0
 offset_bottom = 142.0
 player = NodePath("..")
 
+[node name="PlayerComboView" parent="GameManager/Player1" unique_id=607061790 node_paths=PackedStringArray("game_manager", "player") instance=ExtResource("16_uty7l")]
+position = Vector2(237, 369)
+game_manager = NodePath("../..")
+player = NodePath("..")
+
 [node name="Player2" type="Node" parent="GameManager" unique_id=1737283758]
 script = ExtResource("2_8uh7m")
 display_name = "Player 2"
@@ -143,4 +148,3 @@ player = NodePath("..")
 [node name="ComboView" parent="GameManager" unique_id=822303779 node_paths=PackedStringArray("game_manager") instance=ExtResource("6_g14j6")]
 position = Vector2(323, 204)
 game_manager = NodePath("..")
-slot_scene = ExtResource("7_vbegm")

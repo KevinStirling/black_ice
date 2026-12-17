@@ -1,3 +1,8 @@
 [gd_scene format=3 uid="uid://daf6briqvaqj8"]
 
+[ext_resource type="Script" uid="uid://k0ewucbss1eb" path="res://scripts/player_combo.gd" id="1_rix5r"]
+[ext_resource type="PackedScene" uid="uid://cjyy462sdev5q" path="res://scenes/ComboSlot.tscn" id="2_usqox"]
+
 [node name="PlayerComboView" type="Node2D" unique_id=607061790]
+script = ExtResource("1_rix5r")
+slot_scene = ExtResource("2_usqox")
